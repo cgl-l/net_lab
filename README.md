@@ -32,6 +32,8 @@ net_lab/
 │  ├─ LOHST_loopback_test.py  # 本机回环测试（保留原文件名和 Ping_LHOST_loopback 接口）
 │  ├─ sniffer.py              # 实时抓包 + 保存 pcap
 │  └─ pcap_reader.py          # 离线 pcap 解析 + 摘要/分层详情
+├─ docs/
+│  └─ GITHUB_GUIDE.md         # 给初学者看的 Git / GitHub 上手指南（不影响程序运行）
 ├─ data/                      # 抓包保存的 .pcap（默认不进 Git）
 ├─ logs/                      # 运行日志 run.log（默认不进 Git）
 └─ output/                    # 测试报告/解析结果（默认不进 Git）
@@ -203,6 +205,26 @@ ICMP 丢包很常见，看到部分丢包先结合 `gateway`、`sniff` 等再判
 - pcap 中每个包的序号是文件里的顺序，时间列显示相对第一个包的时间差。
 - 如果文件不存在或不是合法 pcap，会给出中文错误提示并返回非 0 退出码。
 - 目前对 VLAN/分片/隧道等只做基础显示，不会重组 TCP 流；这是给后续扩展留的接口。
+
+## GitHub 仓库与上手指南
+
+本项目已托管在 GitHub：[`cgl-l/net_lab`](https://github.com/cgl-l/net_lab)（公开仓库，`main` 分支）。
+
+- 如果你还不熟悉 Git / GitHub，推荐先看 **[GitHub 上手指南](docs/GITHUB_GUIDE.md)**：
+  它用尽量短的话解释了工作区 / 暂存区 / 本地仓库 / GitHub 的关系，并给出每天的 `status → add → commit → push` 流程、常见报错和网页操作说明。
+- 最简单的日常流程（在 `D:\net_lab` 下执行）：
+
+```powershell
+# 写完代码、跑完测试以后
+git status                                # 看有哪些改动
+git add .                                 # 放进暂存区
+git commit -m "feat: 简单说明这次改了什么"  # 保存到本地历史
+git push                                  # 上传到 GitHub
+```
+
+- 抓包文件 `data/*.pcap`、日志 `logs/*`、测试报告 `output/*`、虚拟环境 `.venv/` 和可能包含敏感信息的 `.env` 都已在 `.gitignore` 中忽略，**不会被提交**；请仍然不要把密码、token、私人流量包等放到项目里。
+- 如果有人在 GitHub 网页上改过文件，推送前先 `git pull --no-rebase`；推送被拒绝时不要用 `--force`。
+- 建议先在本地多做几次小提交，熟悉后再把改动 `push` 上去。
 
 ## 依赖版本
 
