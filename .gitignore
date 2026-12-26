@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- net_lab 项目专用忽略规则 ----
+# 运行产物、抓包样本和本地配置不提交到仓库（.gitkeep 占位保留）
+logs/*
+data/*
+output/*
+*.json
+*.csv
+.env
+!logs/.gitkeep
+!data/.gitkeep
+!output/.gitkeep
